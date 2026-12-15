@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trocar de técnico resolve?</title>
+<meta name="description" content="Efeito da troca de técnico na Série A de 2020 a 2026: a melhora depois da demissão comparada com times parecidos que mantiveram o técnico.">
+<meta name="claude:search" content="Efeito da troca de técnico no Brasileirão Série A de 2020 a 2026: 142 trocas no meio da temporada, pontos antes e depois, comparação com times na mesma fase que não trocaram (volta à média), lista de todas as trocas, ranking da dança dos técnicos por clube e linha do tempo de técnicos de cada clube. Dados do Transfermarkt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1210;--surface:#141d1a;--line:#26332e;--fg:#eaf1ee;--muted:#9bada6;--accent:#43c493;--hot:#ff8f6b;--warn:#f2c14e;--ctl:#6ea8ff;
+--display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--body:Inter,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--body);overflow-x:clip}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;font-weight:700}
+h2{font-size:clamp(28px,3.4vw,38px)}
+.band{padding-block:clamp(24px,4vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.topo{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted);padding-top:18px}
+.topo a{color:var(--muted);text-decoration:none}
+header h1{font-size:clamp(34px,5vw,52px);max-width:24ch;margin-top:18px}
+header p,.intro{color:var(--muted);max-width:68ch;margin:12px 0 0}
+.kpis{display:flex;flex-wrap:wrap;gap:18px 44px;margin-top:22px}
+.kpis b{display:block;font:700 44px/1 var(--display)}
+.kpis span{font-size:14px;color:var(--muted);max-width:28ch;display:block}
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,40px);margin-top:26px;align-items:start}
+.duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:20px;align-items:start}
+@media(max-width:900px){.hero,.duas{grid-template-columns:minmax(0,1fr)}}
+.painel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.painel h3{font-size:24px}
+.sub{font-size:14px;color:var(--muted);margin:2px 0 12px}
+svg{display:block;width:100%;height:auto}
+svg text{font:12px var(--body);fill:var(--muted)}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-top:6px}
+.legenda i{display:inline-block;width:14px;height:3px;margin-right:6px;vertical-align:4px}
+.comp{display:grid;gap:14px}
+.comp .lin{display:grid;grid-template-columns:150px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:14px}
+.comp .bar{height:22px;border-radius:4px}
+.comp .v{font:700 22px var(--display);text-align:right}
+.botoes{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.botoes button{font:600 15px var(--body);min-height:40px;min-width:56px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--muted);cursor:pointer}
+.botoes button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+button:focus-visible,select:focus-visible,th:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.filtro{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:14px 0}
+.filtro label{font-size:14px;color:var(--muted)}
+.filtro select{font:16px var(--body);min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);margin-left:6px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font:600 13px var(--body);color:var(--muted);text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
+th:hover{color:var(--fg)}
+td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th:nth-child(-n+4),td:nth-child(-n+4){text-align:left}
+td.d{font-weight:600}
+.pos{color:var(--accent)}.neg{color:var(--hot)}.mut{color:var(--muted)}
+.mapa td,.mapa th{text-align:center;cursor:default}
+.mapa td:first-child,.mapa th:first-child{text-align:left}
+.mapa td.c{font-weight:600;border-radius:4px}
+.tl{display:grid;gap:6px;margin-top:12px}
+.tl .ano{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.tl .seg{display:flex;height:34px;border-radius:6px;overflow:hidden;gap:2px}
+.tl .seg div{display:flex;align-items:center;padding:0 6px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0b1210;font-weight:600}
+.texto{max-width:72ch}
+.texto p,.texto li{margin:10px 0}
+.nota{font-size:14px;color:var(--muted)}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:600px){table{font-size:13px}td,th{padding:6px 4px}.esconde{display:none}.comp .lin{grid-template-columns:110px minmax(0,1fr) 40px}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="topo"><a href="https://1921riuler.github.io/">@1921riuler</a><span id="atualizado"></span></div>
+  <h1 id="manchete">Trocar de técnico resolve?</h1>
+  <p>Todas as trocas de técnico no meio da temporada da Série A, de 2020 a 2026. O time costuma melhorar depois da demissão, mas a pergunta certa é outra: melhoraria de qualquer jeito? A comparação é com times na mesma fase, com força e tabela parecidas, que mantiveram o técnico.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="hero">
+   <div class="painel">
+    <h3>Pontos por jogo em torno da troca</h3>
+    <p class="sub">Média das trocas com 10 jogos antes e 10 depois na mesma temporada. Média móvel de 3 jogos.</p>
+    <div id="curva"></div>
+    <div class="legenda"><span><i style="background:var(--warn)"></i>Times que trocaram</span><span><i style="background:var(--muted)"></i>Esperado pela tabela (mando e adversário)</span></div>
+   </div>
+   <div class="painel">
+    <h3 id="comp-titulo">Nos 5 jogos depois da troca</h3>
+    <p class="sub">Pontos somados, média das trocas.</p>
+    <div class="botoes" id="janelas" role="group" aria-label="Tamanho da janela"></div>
+    <div class="comp" id="comp"></div>
+    <p class="nota" id="comp-nota"></p>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Todas as trocas</h2>
+  <p class="intro">Pontos nos 5 jogos antes e nos 5 depois da troca, e o que times parecidos que não trocaram fizeram nos 5 jogos seguintes. Trocas no começo ou no fim da temporada, sem 5 jogos de cada lado, aparecem sem os números. Clique no cabeçalho para ordenar.</p>
+  <div class="filtro"><label>Temporada<select id="f-ano"></select></label><label>Clube<select id="f-time"></select></label></div>
+  <div class="scroll"><table id="tab"></table></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>A dança dos técnicos</h2>
+  <p class="intro">Quantos técnicos dirigiram cada clube em cada Série A, contando interinos. Vazio: o clube não estava na Série A.</p>
+  <div class="scroll" style="margin-top:14px"><table class="mapa" id="mapa"></table></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Linha do tempo por clube</h2>
+  <p class="intro">Cada barra é uma temporada; cada trecho, um técnico, com largura proporcional aos jogos que dirigiu.</p>
+  <div class="filtro"><label>Clube<select id="f-clube"></select></label></div>
+  <div class="tl" id="tl"></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <div class="duas">
+   <div class="texto" id="robustez"></div>
+   <div class="texto">
+    <h2>Como funciona</h2>
+    <p>O técnico de cada jogo vem do histórico de técnicos de cada clube no Transfermarkt (datas de entrada e saída). Passagens sem jogos são ignoradas; quando duas se sobrepõem, vale a mais curta. Jogos sem nenhuma passagem registrada aparecem como "interino (sem registro)", como os do Fluminense do 2º semestre de 2021.</p>
+    <p>Conta como troca o primeiro jogo de um técnico novo na mesma temporada, quando o anterior dirigiu pelo menos 5 jogos seguidos. Interino seguido do contratado é uma troca só.</p>
+    <p>O controle são todos os momentos em que um time <b>não</b> trocou de técnico. Uma regressão prevê os pontos dos 5 jogos seguintes a partir dos pontos nos 5 anteriores, da força do time (aproveitamento nos jogos anteriores da temporada, sem olhar o futuro) e da dificuldade da tabela à frente. O efeito é a diferença entre o que os times que trocaram fizeram e essa previsão.</p>
+    <p>Código: <a href="https://github.com/1921riuler/base-futebol-br/tree/main/analises/tecnicos">base-futebol-br/analises/tecnicos</a>.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">Jogos e técnicos: Transfermarkt. Série A de 2020 a 2026. Feito por <a href="https://1921riuler.github.io/">@1921riuler</a>.</div>
+</footer>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = (v, d = 1) => v == null ? '–' : v.toLocaleString('pt-BR', {minimumFractionDigits: d, maximumFractionDigits: d});
+const sinal = (v, d = 1) => v == null ? '–' : (v > 0 ? '+' : v < 0 ? '−' : '') + num(Math.abs(v), d);
+const cls = v => v > 0 ? 'pos' : v < 0 ? 'neg' : '';
+const dataBR = s => s.split('-').reverse().join('/');
+const NOMES = {'CR Flamengo':'Flamengo','SE Palmeiras':'Palmeiras','Botafogo FR':'Botafogo','São Paulo FC':'São Paulo','Fluminense FC':'Fluminense',
+  'SC Corinthians':'Corinthians','Grêmio FBPA':'Grêmio','Santos FC':'Santos','Cruzeiro EC':'Cruzeiro','Atlético Mineiro':'Atlético-MG',
+  'SC Internacional':'Internacional','RB Bragantino':'Bragantino','CR Vasco da Gama':'Vasco','EC Bahia':'Bahia','Athletico Paranaense':'Athletico',
+  'Fortaleza EC':'Fortaleza','Ceará SC':'Ceará','EC Vitória':'Vitória','Sport Recife':'Sport','Mirassol FC':'Mirassol','Coritiba FC':'Coritiba',
+  'Clube do Remo':'Remo','Chapecoense':'Chapecoense','América Mineiro':'América-MG','Atlético Goianiense':'Atlético-GO','Goiás EC':'Goiás',
+  'Cuiabá EC':'Cuiabá','EC Juventude':'Juventude','Avaí FC':'Avaí','Criciúma EC':'Criciúma'};
+const nome = t => NOMES[t] || t;
+const CORES = ['#43c493','#f2c14e','#6ea8ff','#ff8f6b','#b48cff','#7fd8d0','#e6a1c8','#c9d47a','#f0b27a','#9fb3ff'];
+let D, k = 5, ordem = {k: 'data', asc: false};
+
+function curva() {
+  const c = D.curva, W = 640, H = 300, l = 40, r = 12, t = 14, b = 40;
+  const suave = arr => arr.map((_, i) => { const w = arr.slice(Math.max(0, i - 1), i + 2); return w.reduce((s, x) => s + x, 0) / w.length; });
+  const p = suave(c.map(x => x.pontos)), e = suave(c.map(x => x.esperado));
+  const xs = [c[0].rel, c[c.length - 1].rel], ys = [0.6, 1.8];
+  const X = v => l + (v - xs[0]) / (xs[1] - xs[0]) * (W - l - r), Y = v => H - b - (v - ys[0]) / (ys[1] - ys[0]) * (H - t - b);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Pontos por jogo antes e depois da troca">`;
+  for (let g = 0.6; g <= 1.81; g += 0.2) s += `<line x1="${l}" x2="${W - r}" y1="${Y(g)}" y2="${Y(g)}" stroke="#26332e"/><text x="${l - 6}" y="${Y(g) + 4}" text-anchor="end">${num(g, 1)}</text>`;
+  s += `<line x1="${X(-0.5)}" x2="${X(-0.5)}" y1="${t}" y2="${H - b}" stroke="#eaf1ee" stroke-dasharray="4 4" opacity=".6"/><text x="${X(-0.5) + 6}" y="${t + 12}" style="fill:#eaf1ee">troca</text>`;
+  [-10, -5, 0, 5, 9].forEach(v => s += `<text x="${X(v)}" y="${H - b + 18}" text-anchor="middle">${v < 0 ? v : '+' + (v + 1)}</text>`);
+  s += `<text x="${(l + W - r) / 2}" y="${H - 4}" text-anchor="middle">jogos antes (−) e depois (+) da troca</text>`;
+  const linha = (v, cor, w, dash) => `<polyline fill="none" stroke="${cor}" stroke-width="${w}" ${dash ? 'stroke-dasharray="6 5"' : ''} points="${v.map((y, i) => `${X(c[i].rel)},${Y(y)}`).join(' ')}"/>`;
+  s += linha(e, '#9bada6', 2, true) + linha(p, '#f2c14e', 3);
+  c.forEach((x, i) => s += `<circle cx="${X(x.rel)}" cy="${Y(p[i])}" r="3.5" fill="#f2c14e"><title>${x.rel < 0 ? x.rel : '+' + (x.rel + 1)}: ${num(x.pontos, 2)} pontos por jogo (${x.n} trocas)</title></circle>`);
+  $('curva').innerHTML = s + '</svg>';
+}
+
+function comparacao() {
+  const R = D.resumo[k], max = Math.max(R.antes, R.depois, R.controle) * 1.1;
+  $('comp-titulo').textContent = `Nos ${k} jogos depois da troca`;
+  $('comp').innerHTML = [
+    [`${k} jogos antes`, R.antes, 'var(--muted)'],
+    [`${k} jogos depois`, R.depois, 'var(--warn)'],
+    ['Quem não trocou', R.controle, 'var(--ctl)'],
+  ].map(([n, v, c]) => `<div class="lin"><span>${n}</span><div class="bar" style="width:${v / max * 100}%;background:${c}"></div><span class="v">${num(v)}</span></div>`).join('');
+  $('comp-nota').innerHTML = `${R.n} trocas com ${k} jogos de cada lado. Quem trocou melhorou <b>${sinal(R.melhora_bruta)}</b> ponto, mas times parecidos que mantiveram o técnico melhoraram <b>${sinal(R.volta_a_media)}</b>. Diferença: <b class="${cls(R.efeito)}">${sinal(R.efeito)}</b> ponto (faixa de 90%: ${sinal(R.ic90[0])} a ${sinal(R.ic90[1])}).`;
+  $('janelas').innerHTML = Object.keys(D.resumo).map(j => `<button type="button" data-k="${j}" aria-pressed="${+j === k}">${j} jogos</button>`).join('');
+  $('janelas').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { k = +b.dataset.k; comparacao(); }));
+}
+
+function filtros() {
+  const anos = [...new Set(D.linha_do_tempo.map(l => l.temporada))].sort((a, b) => b - a);
+  const times = [...new Set(D.linha_do_tempo.map(l => l.time))].sort((a, b) => nome(a).localeCompare(nome(b), 'pt'));
+  $('f-ano').innerHTML = '<option value="">Todas</option>' + anos.map(a => `<option>${a}</option>`).join('');
+  $('f-time').innerHTML = '<option value="">Todos</option>' + times.map(t => `<option value="${esc(t)}">${esc(nome(t))}</option>`).join('');
+  $('f-clube').innerHTML = times.map(t => `<option value="${esc(t)}"${t === 'Botafogo FR' ? ' selected' : ''}>${esc(nome(t))}</option>`).join('');
+  ['f-ano', 'f-time'].forEach(id => $(id).addEventListener('input', tabela));
+  $('f-clube').addEventListener('input', linhaDoTempo);
+}
+
+function tabela() {
+  const fa = $('f-ano').value, ft = $('f-time').value;
+  // todas as trocas (as de D.trocas têm números; as outras só aparecem pela linha do tempo)
+  const comNum = new Map(D.trocas.map(t => [t.time + t.data, t]));
+  const todas = [];
+  D.linha_do_tempo.forEach(l => l.passagens.forEach((p, i) => {
+    if (i === 0) return;
+    const ant = l.passagens[i - 1];
+    if (ant.jogos < D.min_jogos_anterior) return;
+    const t = comNum.get(l.time + p.data);
+    const prox = l.passagens[i + 1];
+    const entrou = p.jogos < D.min_jogos_anterior && prox ? `${p.tecnico} → ${prox.tecnico}` : p.tecnico;
+    todas.push({time: l.time, temporada: l.temporada, data: p.data, jogo: p.de, saiu: ant.tecnico, entrou,
+      antes: t ? t.antes : null, depois: t ? t.depois : null, controle: t ? t.controle_ajustado : null, efeito: t ? t.depois - t.controle_ajustado : null});
+  }));
+  const cols = [['data', 'Data'], ['time', 'Clube'], ['saiu', 'Saiu'], ['entrou', 'Entrou'], ['jogo', 'Jogo nº'], ['antes', 'Antes'], ['depois', 'Depois'], ['controle', 'Quem não trocou'], ['efeito', 'Diferença']];
+  const esconde = new Set(['jogo', 'controle']);
+  const ls = todas.filter(t => (!fa || t.temporada === +fa) && (!ft || t.time === ft)).sort((p, q) => {
+    const a = p[ordem.k], b = q[ordem.k];
+    if (a == null) return 1; if (b == null) return -1;
+    const v = typeof a === 'string' ? (ordem.k === 'time' ? nome(a).localeCompare(nome(b), 'pt') : a.localeCompare(b, 'pt')) : a - b;
+    return ordem.asc ? v : -v;
+  });
+  $('tab').innerHTML = `<thead><tr>${cols.map(([c, n]) => `<th tabindex="0" class="${esconde.has(c) ? 'esconde' : ''}" data-k="${c}" aria-sort="${ordem.k === c ? (ordem.asc ? 'ascending' : 'descending') : 'none'}">${n}${ordem.k === c ? (ordem.asc ? ' ▲' : ' ▼') : ''}</th>`).join('')}</tr></thead><tbody>` +
+    ls.map(t => `<tr><td>${dataBR(t.data)}</td><td>${esc(nome(t.time))}</td><td>${esc(t.saiu)}</td><td>${esc(t.entrou)}</td><td class="esconde">${t.jogo}º</td>
+      <td>${t.antes ?? '–'}</td><td>${t.depois ?? '–'}</td><td class="esconde">${num(t.controle)}</td><td class="d ${cls(t.efeito)}">${sinal(t.efeito)}</td></tr>`).join('') +
+    `</tbody><caption style="caption-side:bottom;text-align:left;padding-top:10px" class="nota">${ls.length} trocas.</caption>`;
+  $('tab').querySelectorAll('th').forEach(th => {
+    const ir = () => { const c = th.dataset.k; ordem = {k: c, asc: ordem.k === c ? !ordem.asc : ['time', 'saiu', 'entrou'].includes(c)}; tabela(); $('tab').querySelector(`th[data-k="${c}"]`).focus(); };
+    th.addEventListener('click', ir);
+    th.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ir(); } });
+  });
+}
+
+function mapa() {
+  const anos = [...new Set(D.linha_do_tempo.map(l => l.temporada))].sort();
+  const cl = D.clubes.slice().sort((a, b) => (b.tecnicos / b.temporadas) - (a.tecnicos / a.temporadas) || nome(a.time).localeCompare(nome(b.time), 'pt'));
+  const cor = n => n <= 1 ? '#1c3a30' : n === 2 ? '#3d5a2a' : n === 3 ? '#7a6a1e' : n === 4 ? '#9a4a26' : '#b0302a';
+  $('mapa').innerHTML = `<thead><tr><th>Clube</th>${anos.map(a => `<th>${a}</th>`).join('')}<th>Média</th></tr></thead><tbody>` +
+    cl.map(c => `<tr><td>${esc(nome(c.time))}</td>${anos.map(a => { const n = c.por_temporada[a]; return n ? `<td class="c" style="background:${cor(n)}">${n}</td>` : '<td></td>'; }).join('')}<td>${num(c.tecnicos / c.temporadas, 1)}</td></tr>`).join('') + '</tbody>';
+}
+
+function linhaDoTempo() {
+  const t = $('f-clube').value;
+  const ls = D.linha_do_tempo.filter(l => l.time === t).sort((a, b) => a.temporada - b.temporada);
+  const cores = {}; let i = 0;
+  ls.forEach(l => l.passagens.forEach(p => { if (!(p.tecnico in cores)) cores[p.tecnico] = p.tecnico.startsWith('Interino') ? '#4a5a54' : CORES[i++ % CORES.length]; }));
+  $('tl').innerHTML = ls.map(l => `<div class="ano"><span>${l.temporada}</span><div class="seg">${l.passagens.map(p =>
+    `<div style="flex:${p.jogos};background:${cores[p.tecnico]}" title="${esc(p.tecnico)}: ${p.jogos} jogos, ${p.pontos} pontos (${num(p.pontos / p.jogos, 2)} por jogo), desde ${dataBR(p.data)}">${esc(p.tecnico)}</div>`).join('')}</div></div>`).join('');
+}
+
+function robustez() {
+  const r = D.robustez;
+  $('robustez').innerHTML = `<h2>O resultado se sustenta?</h2>
+    <p><b>Placebo:</b> aplicando o mesmo método a ${r.linear.n_placebo} momentos de má fase em que o time <b>não</b> trocou, a diferença dá ${sinal(r.linear.placebo, 2)} ponto. O método não tem viés embutido.</p>
+    <p><b>Outras formas de comparar:</b> com uma categoria para cada pontuação anterior, o efeito é de ${sinal(r.categorias.efeito, 2)}; comparando cada troca com os 20 momentos mais parecidos, ${sinal(r.pareamento, 2)}. Com 10 jogos de janela, ${sinal(D.resumo[10].efeito)} ponto.</p>
+    <p><b>Interinos:</b> nas trocas com interino no meio, ${sinal(r.linear.com_interino)} (${r.linear.n_com_interino} trocas); nas que foram direto para o contratado, ${sinal(r.linear.direto)} (${r.linear.n_direto}).</p>
+    <p><b>O que isso não prova:</b> que o técnico novo piora o time. Quem demite costuma estar em crise por outros motivos (lesões, salários, ambiente, elenco mal montado) que continuam depois da troca e que o controle não enxerga. O que os dados mostram é que a troca, em média, não traz a melhora que parece trazer.</p>`;
+}
+
+function cabecalho() {
+  const R = D.resumo[5], n = Object.values(D.trocas_por_temporada).reduce((s, x) => s + x, 0), anos = Object.keys(D.trocas_por_temporada).length;
+  $('manchete').textContent = 'Trocar de técnico não resolve: a melhora viria de qualquer jeito';
+  $('kpis').innerHTML = [
+    [n, `trocas no meio da temporada de 2020 a 2026, cerca de ${Math.round(n / anos)} por ano`],
+    [sinal(R.melhora_bruta), 'ponto a mais nos 5 jogos depois da troca, comparados com os 5 antes'],
+    [sinal(R.volta_a_media), 'ponto teria melhorado um time parecido que manteve o técnico'],
+    [sinal(R.efeito), `ponto de diferença: quem trocou ficou abaixo de quem não trocou`],
+  ].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
+}
+
+fetch('dados.json', {cache: 'no-cache'}).then(r => r.json()).then(d => {
+  D = d;
+  $('atualizado').textContent = 'Atualizado em ' + dataBR(d.gerado_em);
+  cabecalho(); curva(); comparacao(); filtros(); tabela(); mapa(); linhaDoTempo(); robustez();
+}).catch(() => { $('manchete').textContent = 'Não foi possível carregar os dados'; });
+</script>
+<script data-goatcounter="https://1921riuler.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
